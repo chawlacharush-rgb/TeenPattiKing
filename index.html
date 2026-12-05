@@ -3,140 +3,396 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teen Patti King</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#07152f;color:white;
+ margin:0;background:#07142e;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- padding:18px;background:#102653;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:2px solid #eabf36;
+ background:#102650;padding:15px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:2px solid #e9bd38;
+ position:sticky;top:0;z-index:5;
 }
-.logo{color:#ffd34d;font-size:25px;font-weight:900}
-.coins{background:#172f5d;padding:10px;
- border:1px solid #f4c542;border-radius:20px}
-.container{padding:18px;max-width:850px;margin:auto}
-.welcome{text-align:center;margin:22px 0}
-.welcome h1{font-size:34px;color:#ffd34d}
-.welcome p{color:#bdcbe5}
+.logo{font-size:20px;font-weight:900;color:#ffd54b}
+.coins{border:1px solid #e9bd38;padding:10px;border-radius:25px}
+.container{max-width:850px;margin:auto;padding:15px}
+.welcome{text-align:center;padding:15px}
+.welcome h1{color:#ffd54b;font-size:30px}
+.welcome p{color:#b8c8e5}
 .hero{
- text-align:center;padding:35px 15px;
- border:2px solid #d9aa2c;border-radius:22px;
- background:radial-gradient(circle,#284d8d,#101c43 70%);
- box-shadow:0 0 25px #c49b3050;
+ text-align:center;padding:28px 15px;
+ border:2px solid #e9bd38;border-radius:22px;
+ background:radial-gradient(circle,#254987,#101d43);
+ box-shadow:0 0 22px #d9ad3440;
 }
-.cards{font-size:65px;margin:15px}
+.cards{font-size:58px;margin:20px}
+.hero h2{color:#ffdb61}
 .play{
- background:linear-gradient(135deg,#ffe477,#e9a900);
- color:#17152a;border:0;border-radius:30px;
- padding:16px 45px;font-size:20px;
+ background:linear-gradient(120deg,#ffe68a,#efa900);
+ color:#14203a;border:0;border-radius:30px;
+ padding:16px 35px;font-size:19px;
  font-weight:bold;cursor:pointer;
 }
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:14px;margin-top:22px
-}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .tile{
- background:#142b54;border:1px solid #bd983c;
- border-radius:17px;padding:22px 10px;
- text-align:center;cursor:pointer
+ background:#142d59;border:1px solid #d9ae43;
+ border-radius:16px;padding:20px 8px;
+ text-align:center;cursor:pointer;
 }
-.tile .emoji{font-size:38px}
-.tile h3{color:#ffd34d;margin:10px 0}
-.tile p{font-size:12px;color:#c5d0e5}
+.tile .emoji{font-size:35px}
+.tile h3{color:#ffda62;margin:8px 0}
+.tile p{font-size:12px;color:#b8c8e5}
 .bonus{
- margin-top:20px;padding:20px;
- background:linear-gradient(110deg,#542b8d,#172d61);
- border-radius:17px;text-align:center
+ margin-top:20px;padding:20px;text-align:center;
+ background:linear-gradient(120deg,#522b83,#172e63);
+ border-radius:18px;
 }
 nav{
- display:flex;justify-content:space-around;
- position:sticky;bottom:0;background:#102653;
- border-top:1px solid #d4ad3e;padding:15px 4px;
+ position:sticky;bottom:0;display:flex;
+ justify-content:space-around;background:#102650;
+ padding:13px 3px;border-top:1px solid #e9bd38;
+ z-index:5;
 }
-nav button{
- background:none;border:0;color:white;
- font-size:12px;cursor:pointer
+nav button{background:none;border:0;color:white;font-size:12px;cursor:pointer}
+nav span{font-size:20px}
+.hidden{display:none!important}
+
+/* GAME TABLE */
+.game{
+ min-height:calc(100vh - 135px);
+ background:radial-gradient(ellipse,#176b53,#073e39 65%,#071d35);
+ border:4px solid #c49b35;border-radius:25px;
+ padding:16px;text-align:center;
 }
-#message{
- margin-top:18px;text-align:center;
- color:#ffdb63;min-height:24px
+.game h2{color:#ffdf67}
+.table{
+ border:3px solid #d3ad47;border-radius:50%;
+ min-height:330px;background:#105943;
+ margin:20px 0;padding:15px;
+ display:flex;flex-direction:column;
+ justify-content:space-between;
+ box-shadow:inset 0 0 25px #001d18;
 }
+.player{
+ background:#102750;border:1px solid #e6bd50;
+ border-radius:15px;padding:10px;
+ max-width:220px;margin:auto;
+}
+.player strong{color:#ffdc64}
+.myplayer{background:#203d72}
+.playcards{display:flex;justify-content:center;gap:7px;margin:12px}
+.card{
+ background:#fff;color:#171717;
+ width:58px;height:82px;border-radius:7px;
+ display:flex;flex-direction:column;justify-content:space-between;
+ padding:6px;font-size:20px;font-weight:bold;
+ box-shadow:0 3px 6px #0008;
+}
+.red{color:#dc2525}
+.card small{font-size:12px}
+.actions{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
+ margin:15px 0;
+}
+.action{
+ padding:14px 5px;border:1px solid #eac44e;
+ border-radius:12px;background:#142b54;
+ color:white;font-weight:bold;font-size:15px;
+ cursor:pointer;
+}
+.action.primary{background:#f3c341;color:#18223b}
+.status{color:#ffe17a;min-height:25px;font-weight:bold}
+.back{
+ background:#293e68;color:white;border:1px solid #e7c24c;
+ border-radius:20px;padding:12px 22px;cursor:pointer;
+}
+#popup{
+ position:fixed;inset:0;background:#000b;
+ display:none;align-items:center;justify-content:center;
+ z-index:10;padding:20px;
+}
+.popupbox{
+ background:#132a53;border:2px solid #e8c047;
+ border-radius:20px;padding:25px;text-align:center;
+ width:100%;max-width:350px;
+}
+.popupbox h2{color:#ffda5a}
 @media(min-width:650px){
  .grid{grid-template-columns:repeat(4,1fr)}
+ .table{min-height:390px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">👑 TEEN PATTI KING</div>
  <div class="coins">🪙 <span id="balance">1000</span></div>
 </header>
 
-<div class="container">
- <section class="welcome">
+<main class="container">
+
+<!-- HOME -->
+<section id="home">
+ <div class="welcome">
   <h1>WELCOME KING 👑</h1>
   <p>Your Table. Your Friends. Your Game.</p>
- </section>
+ </div>
 
- <section class="hero">
+ <div class="hero">
   <div class="cards">🂡 🂱 🃁</div>
   <h2>TEEN PATTI KING</h2>
   <p>Play with friends. Enjoy the fun!</p>
-  <button class="play" onclick="play()">PLAY NOW ▶</button>
- </section>
+  <button class="play" onclick="startGame()">PLAY NOW ▶</button>
+ </div>
 
  <div class="grid">
-  <div class="tile" onclick="show('Teen Patti table coming soon!')">
+  <div class="tile" onclick="startGame()">
    <div class="emoji">🃏</div>
-   <h3>Teen Patti</h3><p>Classic Card Game</p>
+   <h3>Teen Patti</h3>
+   <p>Play Demo Game</p>
   </div>
-  <div class="tile" onclick="show('Private rooms coming soon!')">
+  <div class="tile" onclick="message('Private rooms coming soon!')">
    <div class="emoji">👥</div>
-   <h3>Private Table</h3><p>Play with Friends</p>
+   <h3>Private Table</h3>
+   <p>Play with Friends</p>
   </div>
-  <div class="tile" onclick="show('VIP features coming soon!')">
+  <div class="tile" onclick="message('VIP experience coming soon!')">
    <div class="emoji">👑</div>
-   <h3>VIP Lounge</h3><p>Premium Experience</p>
+   <h3>VIP Lounge</h3>
+   <p>Premium Design</p>
   </div>
-  <div class="tile" onclick="show('Leaderboard coming soon!')">
+  <div class="tile" onclick="message('Leaderboard coming soon!')">
    <div class="emoji">🏆</div>
-   <h3>Leaderboard</h3><p>Top Players</p>
+   <h3>Leaderboard</h3>
+   <p>Top Players</p>
   </div>
  </div>
 
- <section class="bonus">
+ <div class="bonus">
   <h2>🎁 DAILY BONUS</h2>
-  <p>Collect your free virtual coins!</p>
-  <button class="play" onclick="bonus()">CLAIM BONUS</button>
- </section>
+  <p>Collect your free virtual coins</p>
+  <button class="play" onclick="claimBonus()">CLAIM 100 COINS</button>
+ </div>
+</section>
 
- <div id="message"></div>
+<!-- GAME -->
+<section id="gameScreen" class="hidden">
+ <button class="back" onclick="goHome()">← BACK TO HOME</button>
+ <div class="game">
+  <h2>👑 TEEN PATTI TABLE</h2>
+  <p>Free Practice Game</p>
+
+  <div class="player">
+   <strong>👤 PLAYER 2</strong>
+   <div class="playcards" id="cards2">
+    <div class="card">🂠</div>
+    <div class="card">🂠</div>
+    <div class="card">🂠</div>
+   </div>
+   <small>Waiting for turn</small>
+  </div>
+
+  <div class="table">
+   <div>
+    <strong>👤 PLAYER 3</strong>
+    <div class="playcards" id="cards3">
+     <div class="card">🂠</div>
+     <div class="card">🂠</div>
+     <div class="card">🂠</div>
+    </div>
+   </div>
+
+   <div>
+    <h2>♠️ ♥️ ♣️ ♦️</h2>
+    <p id="round">PRACTICE ROUND</p>
+    <div class="status" id="status">Your turn! Select an action.</div>
+   </div>
+  </div>
+
+  <div class="player myplayer">
+   <strong>👑 YOU</strong>
+   <div class="playcards" id="mycards">
+    <div class="card">🂠</div>
+    <div class="card">🂠</div>
+    <div class="card">🂠</div>
+   </div>
+   <small>Your cards</small>
+  </div>
+
+  <div class="actions">
+   <button class="action primary" onclick="gameAction('Blind')">BLIND</button>
+   <button class="action primary" onclick="gameAction('Chaal')">CHAAL</button>
+   <button class="action" onclick="gameAction('Pack')">PACK</button>
+   <button class="action" onclick="gameAction('Show')">SHOW CARDS</button>
+  </div>
+  <button class="back" onclick="newGame()">NEW PRACTICE GAME</button>
+ </div>
+</section>
+
+<!-- WALLET -->
+<section id="wallet" class="hidden">
+ <div class="hero">
+  <h2>🪙 VIRTUAL WALLET</h2>
+  <h1 id="walletBalance">1000</h1>
+  <p>Free entertainment coins only</p>
+  <button class="play" onclick="claimBonus()">CLAIM FREE BONUS</button>
+ </div>
+</section>
+
+<!-- OTHER -->
+<section id="other" class="hidden">
+ <div class="hero">
+  <h2 id="otherTitle">MY GAMES</h2>
+  <p id="otherText">Your practice games will appear here.</p>
+ </div>
+</section>
+
+<div id="popup">
+ <div class="popupbox">
+  <h2 id="popTitle">Welcome!</h2>
+  <p id="popText"></p>
+  <button class="play" onclick="closePopup()">OK</button>
+ </div>
 </div>
 
+</main>
+
 <nav>
- <button onclick="show('Home')">🏠<br>Home</button>
- <button onclick="show('Virtual coin wallet')">🪙<br>Wallet</button>
- <button onclick="show('My Games')">🎮<br>My Games</button>
- <button onclick="show('Support')">🎧<br>Support</button>
+ <button onclick="goHome()"><span>🏠</span><br>Home</button>
+ <button onclick="goWallet()"><span>🪙</span><br>Wallet</button>
+ <button onclick="startGame()"><span>🎮</span><br>Play</button>
+ <button onclick="goOther('MY GAMES')"><span>🎯</span><br>Games</button>
+ <button onclick="goOther('SUPPORT')"><span>🎧</span><br>Support</button>
 </nav>
 
 <script>
-function show(msg){
- document.getElementById('message').innerText=msg;
+let balance=1000;
+let bonusClaimed=false;
+let turn=0;
+
+function updateBalance(){
+ document.getElementById('balance').innerText=balance;
+ document.getElementById('walletBalance').innerText=balance;
 }
-function play(){
- show('Game table will be added in the next phase!');
+
+function hideAll(){
+ ['home','gameScreen','wallet','other'].forEach(id=>{
+  document.getElementById(id).classList.add('hidden');
+ });
 }
-function bonus(){
- document.getElementById('balance').innerText=
- Number(document.getElementById('balance').innerText)+100;
- show('Congratulations! 100 free virtual coins added!');
+
+function goHome(){
+ hideAll();
+ document.getElementById('home').classList.remove('hidden');
 }
+
+function goWallet(){
+ hideAll();
+ updateBalance();
+ document.getElementById('wallet').classList.remove('hidden');
+}
+
+function goOther(title){
+ hideAll();
+ document.getElementById('otherTitle').innerText=title;
+ document.getElementById('otherText').innerText=
+ title==='SUPPORT'?'Support information coming soon.':'Your practice games will appear here.';
+ document.getElementById('other').classList.remove('hidden');
+}
+
+function message(text){
+ document.getElementById('popTitle').innerText='TEEN PATTI KING';
+ document.getElementById('popText').innerText=text;
+ document.getElementById('popup').style.display='flex';
+}
+
+function closePopup(){
+ document.getElementById('popup').style.display='none';
+}
+
+function claimBonus(){
+ if(bonusClaimed){
+  message('You have already claimed your daily bonus!');
+  return;
+ }
+ balance+=100;
+ bonusClaimed=true;
+ updateBalance();
+ message('Congratulations! 100 free virtual coins added.');
+}
+
+function startGame(){
+ hideAll();
+ document.getElementById('gameScreen').classList.remove('hidden');
+ newGame();
+}
+
+const suits=['♠','♥','♦','♣'];
+const ranks=['A','K','Q','J','10','9','8','7','6','5','4','3','2'];
+
+function makeCards(){
+ let deck=[];
+ suits.forEach(s=>{
+  ranks.forEach(r=>deck.push({suit:s,rank:r}));
+ });
+ for(let i=deck.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [deck[i],deck[j]]=[deck[j],deck[i]];
+ }
+ return [deck.slice(0,3),deck.slice(3,6),deck.slice(6,9)];
+}
+
+function renderCards(id,cards){
+ document.getElementById(id).innerHTML=cards.map(c=>{
+  let red=(c.suit==='♥'||c.suit==='♦')?'red':'';
+  return '<div class="card '+red+'">'+
+   '<small>'+c.rank+c.suit+'</small>'+
+   '<span>'+c.suit+'</span>'+
+   '<small>'+c.rank+'</small></div>';
+ }).join('');
+}
+
+function newGame(){
+ turn=0;
+ let dealt=makeCards();
+ renderCards('mycards',dealt[0]);
+ document.getElementById('cards2').innerHTML=
+ '<div class="card">🂠</div>'.repeat(3);
+ document.getElementById('cards3').innerHTML=
+ '<div class="card">🂠</div>'.repeat(3);
+ document.getElementById('status').innerText='New practice round started!';
+ document.getElementById('round').innerText='PRACTICE ROUND';
+ window.practiceCards=dealt;
+}
+
+function gameAction(action){
+ if(action==='Pack'){
+  document.getElementById('status').innerText='You packed this round. Start a new game!';
+  return;
+ }
+ if(action==='Show'){
+  renderCards('cards2',window.practiceCards[1]);
+  renderCards('cards3',window.practiceCards[2]);
+  document.getElementById('status').innerText='Practice cards revealed!';
+  return;
+ }
+ turn++;
+ document.getElementById('status').innerText=
+ action+' selected! Practice turn '+turn+'.';
+ if(turn>=3){
+  document.getElementById('round').innerText='PRACTICE TURN COMPLETE';
+ }
+}
+updateBalance();
 </script>
+
 </body>
 </html>
