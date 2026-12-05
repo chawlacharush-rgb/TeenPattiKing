@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teen Patti King</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#07152f;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:18px;background:#102653;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:2px solid #eabf36;
+}
+.logo{color:#ffd34d;font-size:25px;font-weight:900}
+.coins{background:#172f5d;padding:10px;
+ border:1px solid #f4c542;border-radius:20px}
+.container{padding:18px;max-width:850px;margin:auto}
+.welcome{text-align:center;margin:22px 0}
+.welcome h1{font-size:34px;color:#ffd34d}
+.welcome p{color:#bdcbe5}
+.hero{
+ text-align:center;padding:35px 15px;
+ border:2px solid #d9aa2c;border-radius:22px;
+ background:radial-gradient(circle,#284d8d,#101c43 70%);
+ box-shadow:0 0 25px #c49b3050;
+}
+.cards{font-size:65px;margin:15px}
+.play{
+ background:linear-gradient(135deg,#ffe477,#e9a900);
+ color:#17152a;border:0;border-radius:30px;
+ padding:16px 45px;font-size:20px;
+ font-weight:bold;cursor:pointer;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:14px;margin-top:22px
+}
+.tile{
+ background:#142b54;border:1px solid #bd983c;
+ border-radius:17px;padding:22px 10px;
+ text-align:center;cursor:pointer
+}
+.tile .emoji{font-size:38px}
+.tile h3{color:#ffd34d;margin:10px 0}
+.tile p{font-size:12px;color:#c5d0e5}
+.bonus{
+ margin-top:20px;padding:20px;
+ background:linear-gradient(110deg,#542b8d,#172d61);
+ border-radius:17px;text-align:center
+}
+nav{
+ display:flex;justify-content:space-around;
+ position:sticky;bottom:0;background:#102653;
+ border-top:1px solid #d4ad3e;padding:15px 4px;
+}
+nav button{
+ background:none;border:0;color:white;
+ font-size:12px;cursor:pointer
+}
+#message{
+ margin-top:18px;text-align:center;
+ color:#ffdb63;min-height:24px
+}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">👑 TEEN PATTI KING</div>
+ <div class="coins">🪙 <span id="balance">1000</span></div>
+</header>
+
+<div class="container">
+ <section class="welcome">
+  <h1>WELCOME KING 👑</h1>
+  <p>Your Table. Your Friends. Your Game.</p>
+ </section>
+
+ <section class="hero">
+  <div class="cards">🂡 🂱 🃁</div>
+  <h2>TEEN PATTI KING</h2>
+  <p>Play with friends. Enjoy the fun!</p>
+  <button class="play" onclick="play()">PLAY NOW ▶</button>
+ </section>
+
+ <div class="grid">
+  <div class="tile" onclick="show('Teen Patti table coming soon!')">
+   <div class="emoji">🃏</div>
+   <h3>Teen Patti</h3><p>Classic Card Game</p>
+  </div>
+  <div class="tile" onclick="show('Private rooms coming soon!')">
+   <div class="emoji">👥</div>
+   <h3>Private Table</h3><p>Play with Friends</p>
+  </div>
+  <div class="tile" onclick="show('VIP features coming soon!')">
+   <div class="emoji">👑</div>
+   <h3>VIP Lounge</h3><p>Premium Experience</p>
+  </div>
+  <div class="tile" onclick="show('Leaderboard coming soon!')">
+   <div class="emoji">🏆</div>
+   <h3>Leaderboard</h3><p>Top Players</p>
+  </div>
+ </div>
+
+ <section class="bonus">
+  <h2>🎁 DAILY BONUS</h2>
+  <p>Collect your free virtual coins!</p>
+  <button class="play" onclick="bonus()">CLAIM BONUS</button>
+ </section>
+
+ <div id="message"></div>
+</div>
+
+<nav>
+ <button onclick="show('Home')">🏠<br>Home</button>
+ <button onclick="show('Virtual coin wallet')">🪙<br>Wallet</button>
+ <button onclick="show('My Games')">🎮<br>My Games</button>
+ <button onclick="show('Support')">🎧<br>Support</button>
+</nav>
+
+<script>
+function show(msg){
+ document.getElementById('message').innerText=msg;
+}
+function play(){
+ show('Game table will be added in the next phase!');
+}
+function bonus(){
+ document.getElementById('balance').innerText=
+ Number(document.getElementById('balance').innerText)+100;
+ show('Congratulations! 100 free virtual coins added!');
+}
+</script>
+</body>
+</html>
